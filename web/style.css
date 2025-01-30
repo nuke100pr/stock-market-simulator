@@ -1,0 +1,316 @@
+:root {
+  --bg: #0c1418;
+  --panel: #131f24;
+  --line: #293a40;
+  --muted: #a0b3b9;
+  --green: #aaffb6;
+  color: #eef6f2;
+  background: var(--bg);
+  font:
+    15px/1.5 system-ui,
+    sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+* {
+  box-sizing: border-box;
+}
+[hidden] {
+  display: none !important;
+}
+body,
+h1,
+h2,
+p {
+  margin: 0;
+}
+header,
+nav,
+.pair,
+#range,
+.row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: space-between;
+}
+header {
+  padding: 18px 4%;
+  border-bottom: 1px solid var(--line);
+  flex-wrap: wrap;
+}
+.brand {
+  font-size: 22px;
+  letter-spacing: -1px;
+}
+.brand span,
+p,
+#range,
+summary,
+th {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: normal;
+}
+small {
+  font: 12px monospace;
+  letter-spacing: 1px;
+  color: var(--green);
+}
+main {
+  width: min(94%, 1450px);
+  margin: auto;
+}
+#welcome {
+  min-height: 78vh;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 8vw;
+  align-items: center;
+  padding: 6%;
+}
+h1 {
+  font-size: clamp(38px, 4.3vw, 78px);
+  line-height: 1.07;
+  letter-spacing: -0.055em;
+  margin: 24px 0;
+}
+em {
+  color: var(--green);
+  font-style: normal;
+}
+#welcome > div p {
+  max-width: 480px;
+  font-size: 18px;
+}
+#hero {
+  margin-top: 28px;
+}
+form,
+aside,
+article,
+dialog {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 24px;
+  min-width: 0;
+}
+form {
+  display: grid;
+  gap: 17px;
+}
+input,
+select,
+button {
+  border: 1px solid var(--line);
+  background: #101b20;
+  color: inherit;
+  font: inherit;
+  padding: 10px 14px;
+  border-radius: 9px;
+  min-width: 0;
+}
+button,
+summary,
+select {
+  cursor: pointer;
+}
+input,
+label select,
+.pair select {
+  width: 100%;
+}
+label {
+  color: var(--muted);
+  font-size: 14px;
+}
+label input,
+label select {
+  margin-top: 7px;
+  color: white;
+}
+button:hover,
+.active {
+  border-color: var(--green);
+  color: var(--green);
+}
+button:disabled {
+  opacity: 0.6;
+}
+.accent,
+.accent:hover {
+  background: var(--green);
+  font-weight: 700;
+  color: #102019;
+}
+nav {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  padding: 25px 0;
+}
+nav select {
+  margin-left: auto;
+  max-width: 100%;
+}
+#summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin-bottom: 22px;
+}
+#summary div {
+  padding: 14px 18px;
+  border-left: 2px solid var(--line);
+}
+strong {
+  display: block;
+  font-size: clamp(18px, 2vw, 30px);
+  letter-spacing: -0.04em;
+}
+#Trade {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1.1fr;
+  gap: 14px;
+  align-items: start;
+}
+aside {
+  padding: 14px;
+}
+aside button {
+  border: 0;
+  background: transparent;
+  padding: 9px;
+}
+#filter {
+  font-size: 13px;
+}
+.row {
+  border-top: 1px solid var(--line);
+  gap: 0;
+}
+.row button:first-child {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+}
+.row button.active {
+  background: #22372f;
+}
+svg {
+  width: 100%;
+  display: block;
+  margin: 22px 0;
+}
+hr {
+  border: none;
+  border-bottom: 1px solid var(--line);
+  margin: 24px 0;
+}
+details,
+p {
+  margin: 10px 0;
+}
+#book b {
+  font-size: 18px;
+}
+article {
+  overflow: auto;
+}
+article p {
+  max-width: 76ch;
+}
+table {
+  width: 100%;
+  text-align: left;
+  border-collapse: collapse;
+}
+th,
+td {
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+dialog {
+  color: white;
+  width: min(460px, 96%);
+}
+dialog form {
+  border: 0;
+  padding: 0;
+}
+dialog::backdrop {
+  background: #000a;
+}
+#toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 14px 22px;
+  border-radius: 10px;
+  background: #f6edcf;
+  color: #151919;
+  z-index: 10;
+}
+#equity {
+  max-height: 220px;
+}
+.page {
+  margin-bottom: 32px;
+}
+@media (max-width: 1050px) {
+  #Trade {
+    grid-template-columns: 1fr 1fr;
+  }
+  #Trade article {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+  #welcome {
+    padding: 3%;
+    gap: 4vw;
+  }
+}
+@media (max-width: 720px) {
+  #Trade,
+  #welcome {
+    grid-template-columns: 1fr;
+  }
+  #welcome {
+    margin: 36px 0;
+  }
+  #hero,
+  .brand span {
+    display: none;
+  }
+  #summary {
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+  }
+  #summary div {
+    padding: 8px;
+  }
+  nav select {
+    margin: 0;
+  }
+  nav {
+    gap: 6px;
+  }
+  #ticket {
+    grid-row: 2;
+  }
+  header small {
+    font-size: 10px;
+  }
+  button,
+  select {
+    padding: 9px;
+  }
+  article {
+    padding: 16px;
+  }
+  #toast {
+    width: 90%;
+  }
+}

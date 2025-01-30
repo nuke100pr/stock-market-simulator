@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Nila • Paper exchange</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <b class="brand">◩ nila<span> / paper exchange</span></b
+      ><small>SIMULATED · NO REAL MONEY</small
+      ><button id="user" hidden></button>
+    </header>
+    <main>
+      <section id="welcome">
+        <div>
+          <small>THE PRACTICE EXCHANGE &nbsp; / &nbsp; INR</small>
+          <h1>Learn the market.<br /><em>Keep your money.</em></h1>
+          <p>
+            Start with ₹1,00,000 in virtual cash. Place orders, inspect fills
+            and replay the same session at your own pace.
+          </p>
+          <svg
+            id="hero"
+            viewBox="0 0 600 150"
+            role="img"
+            aria-label="Synthetic Nila Energy price trend"
+          ></svg>
+        </div>
+        <form id="auth">
+          <h2>Open a practice account</h2>
+          <label
+            >Username<input
+              name="login"
+              required
+              pattern="[a-zA-Z0-9_]{3,32}"
+              placeholder="Letters, numbers or _" /></label
+          ><label
+            >Password<input
+              name="password"
+              type="password"
+              required
+              minlength="10"
+              maxlength="128"
+              placeholder="At least 10 characters" /></label
+          ><button class="accent">Create account</button
+          ><button type="button" id="toggle">
+            Already registered? Sign in
+          </button>
+          <p>Use a fictional name. No ID or banking information required.</p>
+        </form>
+      </section>
+      <section id="desk" hidden>
+        <nav>
+          <button data-page="Trade" class="active">Trade</button
+          ><button data-page="Portfolio">Portfolio</button
+          ><button data-page="Orders">Orders</button
+          ><button data-page="Ledger">Ledger</button
+          ><button data-page="Learn">Learn</button>
+          <select id="sessions" aria-label="Market"></select
+          ><button id="newReplay">+ Replay</button
+          ><button id="play" hidden>Play</button
+          ><button id="step" hidden>Step →</button>
+        </nav>
+        <div id="summary"></div>
+        <section id="Trade" class="page">
+          <aside>
+            <input
+              id="search"
+              placeholder="Search companies"
+              aria-label="Search companies"
+            /><button id="filter">☆ Watchlist only</button>
+            <div id="stocks"></div>
+          </aside>
+          <article>
+            <div id="title"></div>
+            <svg
+              id="chart"
+              viewBox="0 0 600 200"
+              aria-label="Price history"
+              role="img"
+            ></svg>
+            <div id="range"></div>
+            <hr />
+            <div id="book"></div>
+            <details>
+              <summary>Inspect prices in paise</summary>
+              <p id="ticks"></p>
+            </details>
+          </article>
+          <form id="ticket">
+            <h2>Place order</h2>
+            <div class="pair">
+              <select id="side" aria-label="Side">
+                <option>BUY</option>
+                <option>SELL</option></select
+              ><select id="kind" aria-label="Type">
+                <option>MARKET</option>
+                <option>LIMIT</option>
+              </select>
+            </div>
+            <label
+              >Shares<input
+                id="qty"
+                type="number"
+                min="1"
+                max="100000"
+                value="1"
+                required /></label
+            ><label id="priceLabel" hidden
+              >Limit price · ₹<input
+                id="price"
+                type="number"
+                min=".01"
+                max="1000000"
+                step=".01"
+            /></label>
+            <p id="preview"></p>
+            <button class="accent" id="send">Submit</button>
+            <p>
+              Market orders stop at ±2% of the mark. Unfilled shares cancel.
+              Limits stay open until filled or cancelled.
+            </p>
+          </form>
+        </section>
+        <article class="page" id="Portfolio" hidden>
+          <h2>Equity history</h2>
+          <svg id="equity" viewBox="0 0 600 150"></svg>
+          <div id="positions"></div>
+        </article>
+        <article class="page" id="Orders" hidden></article>
+        <article class="page" id="Ledger" hidden></article>
+        <article class="page" id="Learn" hidden>
+          <h2>How a fill happens</h2>
+          <p>
+            Higher bids and lower asks go first. At one price the oldest order
+            wins. A buy limit of ₹100 meeting four shares at ₹98 pays ₹392. If
+            you asked for ten shares, six wait at ₹100 and hold ₹600 of cash.
+            Cancelling releases that ₹600.
+          </p>
+          <h2>Try a replay</h2>
+          <p>
+            Choose + Replay to open a separate ₹1 lakh wallet. Step through a
+            recorded synthetic session one minute at a time. Each step replaces
+            the synthetic quote with 50 shares on each side. Trades use a
+            one-paise spread on each side of the mark. Start a second replay and
+            compare a market order with a limit order.
+          </p>
+          <h2>Risk lab</h2>
+          <p>
+            Exposure divides shares’ market value by total equity. Concentration
+            measures the largest holding against equity. Review large trades and
+            rapid cancellations under Portfolio. These fictional alerts and
+            profile scenarios have no regulatory or identity verification value.
+          </p>
+        </article>
+      </section>
+    </main>
+    <dialog id="settings">
+      <form id="profile">
+        <h2>Profile</h2>
+        <label>Display name<input id="display" required maxlength="40" /></label
+        ><label
+          >Fictional KYC scenario<select id="scenario">
+            <option>UNREVIEWED</option>
+            <option>FICTIONAL_PASS</option>
+            <option>FICTIONAL_REVIEW</option>
+          </select></label
+        >
+        <p>Education only. No actual identity verification.</p>
+        <button class="accent">Save</button
+        ><button type="button" id="logout">Sign out</button
+        ><button type="button" id="close">Close</button>
+      </form>
+    </dialog>
+    <dialog id="fills">
+      <div id="fillList"></div>
+      <form method="dialog"><button>Close</button></form>
+    </dialog>
+    <div role="status" id="toast" hidden></div>
+  </body>
+</html>
