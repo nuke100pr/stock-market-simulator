@@ -131,6 +131,19 @@ function trade() {
     money(Math.max(...v));
   $("book").innerHTML =
     `<p>Synthetic liquidity · shares remaining</p><div class="pair"><b>Bid ${money(t.mark - 1)} × ${t.bid_left}</b><b>Ask ${money(t.mark + 1)} × ${t.ask_left}</b></div>`;
+  const levels = state.book.filter((x) => x.symbol === symbol);
+  $("book").innerHTML +=
+    "<details open><summary>Learner orders · best five per side</summary>" +
+    table(
+      ["Side", "Price", "Shares", "Orders"],
+      ["BUY", "SELL"].flatMap((side) =>
+        levels
+          .filter((x) => x.side === side)
+          .slice(0, 5)
+          .map((x) => [side, money(x.cap), x.remaining, x.orders_at_price]),
+      ),
+    ) +
+    "</details>";
   $("ticks").textContent = v.join(" · ");
   preview();
 }

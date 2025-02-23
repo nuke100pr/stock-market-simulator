@@ -1,5 +1,7 @@
 # Software requirements specification
 
+> **Original design milestone.** This document records the initial proposal and future targets. The [README](../README.md) describes the shipped implementation, measured results and differences from this plan.
+
 ## Scope and actors
 
 Guests can browse labelled synthetic prices and learning material. A registered learner owns one live simulation account and separate replay accounts. A restricted operator imports datasets, manages fictional liquidity and reviews synthetic alerts. No operator can send funds or instructions to a broker. The initial market supports whole shares, INR, immediate settlement, no fees, no leverage and no short sales.

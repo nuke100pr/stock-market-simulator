@@ -1,0 +1,20 @@
+services:
+  exchange:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      HTTPS: ${HTTPS:-0}
+      ORACLE_DSN: ${ORACLE_DSN:-}
+      ORACLE_USER: ${ORACLE_USER:-}
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD:-}
+    volumes:
+      - state:/store
+    healthcheck:
+      test: ["CMD", "python3", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/stocks', timeout=8)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+volumes:
+  state:

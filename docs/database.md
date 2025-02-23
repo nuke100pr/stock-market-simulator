@@ -1,5 +1,7 @@
 # Oracle logical design
 
+> **Original design milestone.** This document records the initial proposal and future targets. The [README](../README.md) describes the shipped implementation, measured results and differences from this plan.
+
 The schema below defines keys and invariants for the versioned migrations. Use generated NUMBER(19,0) identifiers, NUMBER(19,0) monetary amounts bounded to signed 64-bit range, positive integer quantities, VARCHAR2 codes with checks and TIMESTAMP WITH TIME ZONE. Compute intermediate products in wider arithmetic. All references below are foreign keys unless identified as external labels.
 
 ```mermaid

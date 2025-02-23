@@ -1,5 +1,7 @@
 # Technology choices and skills map
 
+> **Original design milestone.** This document records the initial proposal and future targets. The [README](../README.md) describes the shipped implementation, measured results and differences from this plan.
+
 These are planned implementation choices and experiments. The roadmap defines when each becomes demonstrable.
 
 | Skill | Engineering decision | Evidence to produce |

@@ -58,7 +58,7 @@ def advance(d, m, i):
 
 
 def create_market(d, m, owner):
-    d.run("insert into markets values(?,?,0)", m, owner)
+    d.run("insert into markets values(?,?,0,?)", m, owner, VERSION)
     d.run("insert into accounts(id,market) values(?,?)", -m, m)
     advance(d, m, 0)
 

@@ -1,5 +1,7 @@
 # Implementation roadmap
 
+> **Original design milestone.** This document records the initial proposal and future targets. The [README](../README.md) describes the shipped implementation, measured results and differences from this plan.
+
 Each numbered module extends the preceding build. Tag a stage only after its end-to-end scenario passes. For each module publish prerequisites, exact build and run commands, example inputs, expected outputs, tests and failure modes. Update the README and API contract in the same change.
 
 ## Stage 1 · Working paper account

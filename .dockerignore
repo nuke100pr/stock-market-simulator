@@ -1,0 +1,6 @@
+.git
+.env*
+*.db*
+build
+.venv
+__pycache__

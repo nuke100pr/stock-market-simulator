@@ -1,5 +1,7 @@
 # Architecture and execution model
 
+> **Original design milestone.** This document records the initial proposal and future targets. The [README](../README.md) describes the shipped implementation, measured results and differences from this plan.
+
 ## Runtime boundaries
 
 ```mermaid

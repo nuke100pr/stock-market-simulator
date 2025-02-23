@@ -1,10 +1,11 @@
-import hashlib, os, secrets, threading, logging
+import hashlib, os, secrets, threading
 from collections import defaultdict, deque
 from contextlib import asynccontextmanager, contextmanager
 from typing import Literal
 from argon2 import PasswordHasher
 from argon2.exceptions import VerifyMismatchError
 from fastapi import FastAPI, Request, Response, HTTPException, Header
+from fastapi.exceptions import RequestValidationError
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
@@ -19,7 +20,7 @@ from market import (
     VERSION,
 )
 from storage import transaction, now
-from trading import portfolio, quote, place, cancel, OPEN
+from trading import portfolio, place, cancel, OPEN
 
 
 @asynccontextmanager
@@ -46,6 +47,13 @@ auth_slots = threading.BoundedSemaphore(3)
 def require(ok, code=404, msg="Not found"):
     if not ok:
         raise HTTPException(code, msg)
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_error(r, exc):
+    return JSONResponse(
+        {"detail": "Invalid request", "fields": [e["loc"] for e in exc.errors()]}, 422
+    )
 
 
 @app.middleware("http")
@@ -273,9 +281,10 @@ def remove(r: Request, oid: int):
         require(o)
         require(o["status"] in ("PENDING", "PARTIAL"), 409, "Order closed")
         cancel(d, o, "User cancelled")
+        d.run("insert into cancellations values(?,?)", oid, now())
         if (
             d.one(
-                "select count(*) as n from orders where aid=? and status='CANCELLED' and reason='User cancelled' and stamp>=?",
+                "select count(*) as n from cancellations c join orders o on c.order_id=o.id where aid=? and c.stamp>=?",
                 a["id"],
                 now() - 60,
             )["n"]
@@ -334,7 +343,9 @@ def step(r: Request):
     with account(r) as (d, a):
         m = a["market"]
         require(m, 409, "Choose a replay")
-        i = d.one("select step_no from markets where id=?", m)["step_no"] + 1
+        session = d.one("select step_no,dataset_hash from markets where id=?", m)
+        require(session["dataset_hash"] == VERSION, 409, "Replay dataset changed")
+        i = session["step_no"] + 1
         require(i < len(HISTORY), 409, "Session complete")
         advance(d, m, i)
         return {"step": i}
@@ -381,6 +392,13 @@ def read(r: Request, before: int = 9007199254740991):
         return dict(
             result,
             stocks=stocks(d, m),
+            book=d.all(
+                f"""select symbol,side,cap,sum(qty-filled) as remaining,count(*) as orders_at_price
+               from orders o join accounts a on a.id=o.aid
+               where a.market=? and {OPEN} group by symbol,side,cap
+               order by symbol,side,case when side='BUY' then -cap else cap end""",
+                m,
+            ),
             samples=history(d, aid, "samples", before),
             flags=history(d, aid, "flags", before),
             step=d.one("select step_no from markets where id=?", m)["step_no"],

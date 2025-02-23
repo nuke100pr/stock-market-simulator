@@ -1,5 +1,7 @@
 # Repository layout
 
+> **Original design milestone.** This document records the initial proposal and future targets. The [README](../README.md) describes the shipped implementation, measured results and differences from this plan.
+
 The README and six design guides are present at the design milestone. The remaining paths are the intended ownership boundaries. Add each directory with its first working implementation.
 
 ```text
